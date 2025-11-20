@@ -34,7 +34,7 @@ IMG_PATH = args.img_path
 SAM2_CHECKPOINT = args.sam2_checkpoint
 SAM2_MODEL_CONFIG = args.sam2_model_config
 DEVICE = "cuda" if torch.cuda.is_available() and not args.force_cpu else "cpu"
-OUTPUT_DIR = Path(args.output_dir)
+OUTPUT_DIR = Path(args.output_dir) / Path(IMG_PATH).name.split(".")[0]
 DUMP_JSON_RESULTS = not args.no_dump_json
 
 # create output directory
